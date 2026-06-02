@@ -1,0 +1,192 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Home,
+  LayoutDashboard,
+  ShoppingCart,
+  Heart,
+  User,
+  Users,
+  Ship,
+  Shield,
+  X,
+  LogOut
+} from 'lucide-react';
+
+const Sidebar = ({ activeTab, setActiveTab, isOpen, setIsOpen }) => {
+ const currentUser = JSON.parse(
+  localStorage.getItem("currentUser") || "{}"
+);
+const role = currentUser?.role || 'user';
+  const navigate = useNavigate();
+
+const menuItems = [
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+  { id: 'favorites', label: 'Wishlist', icon: Heart },
+  { id: 'transport', label: 'Shipment Tracking', icon: Ship },
+  { id: 'coupons', label: 'Purchase Coupons', icon: ShoppingCart},
+
+{ id: 'mycoupons', label: 'My Coupons', icon: ShoppingCart },
+...(currentUser.role !== 'user'
+    ? [{
+        id: 'products',
+        label: 'Products',
+        icon:ShoppingCart
+      }]
+    : []),
+  ...(role === 'admin' || role === 'super_admin'
+    ? [
+        {
+          id: 'users',
+          label: 'Users',
+          icon: Users
+        }
+      ]
+    : []),
+
+  ...(role === 'super_admin'
+    ? [
+        {
+          id: 'roles',
+          label: 'Roles',
+          icon: Shield
+        }
+      ]
+    : [])
+];
+  const handleLogout = () => {
+
+    localStorage.removeItem("currentUser");
+
+    navigate("/login");
+
+  };
+  return (
+    <div
+     className={`
+  sticky top-0 z-50
+  h-screen
+  w-64 bg-[#181818] text-white
+  transform ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+  transition-transform duration-300 ease-in-out
+  lg:translate-x-0
+  border-r border-[#222222]
+`}
+    >
+
+      <div className="flex flex-col h-screen px-5 py-6">
+
+        {/* Logo Section */}
+        <div className="flex items-start justify-between mb-10">
+
+          <div className="leading-tight">
+            {/* Logo color matched to the Arowwai light green */}
+            <h1 className="text-2xl text-gradient-to-r from-[#223326] to-[#455b3b] text-white shadow-md'">
+              SKYLINE
+            </h1>
+
+            <p className="text-[10px] font-bold uppercase tracking-[0.15em] bg-gradient-to-r from-[#e2e8f0] to-[#94a3b8] bg-clip-text text-transparent mt-0.5">
+              Enterprises
+            </p>
+          </div>
+
+          <button
+            onClick={() => setIsOpen(false)}
+            className="lg:hidden text-zinc-500 hover:text-white transition-colors"
+          >
+            <X size={20} />
+          </button>
+
+        </div>
+
+        {/* Menu */}
+        <nav className="flex flex-col gap-2">
+
+          {menuItems.map((item) => (
+
+            <button
+              key={item.id}
+              onClick={() => {
+
+                if (item.id === "home") {
+
+                  navigate("/");
+
+                } else {
+
+                  setActiveTab(item.id);
+
+                }
+
+                if (window.innerWidth < 1024) {
+                  setIsOpen(false);
+                }
+
+              }}
+
+              className={`
+                flex items-center gap-3
+                px-4 py-3 rounded-xl
+                text-sm font-medium
+                transition-all duration-200
+                w-full
+
+                ${activeTab === item.id
+                  ? 'bg-gradient-to-r from-[#223326] to-[#455b3b] text-white shadow-md'
+                  : 'text-zinc-400 hover:bg-[#252525] hover:text-zinc-200'
+                }
+              `}
+            >
+
+              <item.icon
+                size={19}
+                strokeWidth={activeTab === item.id ? 2.5 : 2}
+              />
+
+              <span>
+                {item.label}
+              </span>
+
+            </button>
+
+          ))}
+
+        </nav>
+
+        {/* Empty Space */}
+        <div className="flex-1"></div>
+
+        {/* Logout */}
+        <div className="pt-4 border-t border-[#222222]">
+
+          <button onClick={handleLogout}
+            className="
+              flex items-center gap-3
+              px-4 py-3
+              rounded-xl
+              text-zinc-400
+              hover:bg-red-500/5
+              hover:text-red-400
+              transition-all duration-200
+              w-full
+            "
+          >
+
+            <LogOut size={18} />
+
+            <span className="text-sm font-medium">
+              Logout
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+};
+
+export default Sidebar;

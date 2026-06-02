@@ -1,0 +1,168 @@
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+    :root {
+      --skyline-green: #14532d;
+      --skyline-green-light: #166534;
+      --skyline-accent: #eab308;
+      --skyline-stone: #f5f5f4;
+      --skyline-dark: #1c1917;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--skyline-stone);
+      color: var(--skyline-dark);
+      margin: 0;
+    }
+
+    .navbar-brand-skyline {
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--skyline-green) !important;
+      font-size: 1.5rem;
+    }
+
+    .hero-logistics {
+      background: linear-gradient(rgba(20, 83, 45, 0.85), rgba(20, 83, 45, 0.85)), 
+                  url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0;
+      color: white;
+      position: relative;
+    }
+
+    .status-badge {
+      background: var(--skyline-accent);
+      color: var(--skyline-green);
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .service-card {
+      background: white;
+      border: none;
+      border-radius: 16px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+      overflow: hidden;
+      border-bottom: 4px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      border-bottom: 4px solid var(--skyline-accent);
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      background: var(--skyline-stone);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--skyline-green);
+      font-size: 1.5rem;
+    }
+
+    .timeline-step {
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 30px;
+    }
+
+    .timeline-step::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--skyline-green);
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 0 0 2px var(--skyline-green);
+      z-index: 2;
+    }
+
+    .timeline-step::after {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      width: 2px;
+      height: calc(100% + 10px);
+      background: #e2e8f0;
+      z-index: 1;
+    }
+
+    .timeline-step:last-child::after {
+      display: none;
+    }
+
+    .tracking-widget {
+      background: #1c1917;
+      border-radius: 20px;
+      padding: 40px;
+      color: white;
+    }
+
+    .form-control-skyline {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      padding: 12px 20px;
+    }
+
+    .form-control-skyline:focus {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--skyline-accent);
+      box-shadow: none;
+      color: white;
+    }
+
+    .footer-skyline {
+      background: var(--skyline-dark);
+      color: #a8a29e;
+      padding: 80px 0 40px;
+    }
+
+    .footer-heading {
+      color: white;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-skyline-primary {
+      background: var(--skyline-accent);
+      color: var(--skyline-green);
+      font-weight: 700;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .btn-skyline-outline {
+      border: 2px solid rgba(255,255,255,0.2);
+      color: white;
+      font-weight: 700;
+      padding: 10px 25px;
+      border-radius: 8px;
+    }
+
+    .btn-skyline-outline:hover {
+      background: white;
+      color: var(--skyline-green);
+    }
+  

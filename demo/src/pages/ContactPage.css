@@ -1,0 +1,135 @@
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@800&display=swap');
+
+  :root {
+    --skyline-green: #064e3b;
+    --skyline-yellow: #eab308;
+    --stone-50: #fafaf9;
+    --stone-900: #1c1917;
+  }
+
+  .skyline-body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--stone-50);
+    color: var(--stone-900);
+  }
+
+
+  .nav-link-skyline:hover, .nav-link-skyline.active {
+    color: var(--skyline-green) !important;
+  }
+
+  .btn-export:hover {
+    opacity: 0.9;
+  }
+
+  .contact-hero {
+    position: relative;
+    height: 400px;
+    background: linear-gradient(rgba(6, 78, 59, 0.85), rgba(6, 78, 59, 0.85)), 
+                url('https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: white;
+  }
+
+  .hero-badge {
+    background-color: var(--skyline-yellow);
+    color: var(--skyline-green);
+    font-weight: 900;
+    font-size: 10px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .hero-title span {
+    color: var(--skyline-yellow);
+  }
+
+  .contact-wrapper {
+    margin-top: -60px;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 5rem;
+  }
+
+  .contact-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    padding: 2.5rem;
+    border: 1px solid #f1f1f1;
+  }
+
+  .form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #444;
+  }
+
+  .form-control-sky {
+    border-radius: 6px;
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+    font-size: 0.9rem;
+  }
+
+  .form-control-sky:focus {
+    box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.1);
+    border-color: var(--skyline-green);
+    outline: none;
+  }
+
+  .btn-submit-sky {
+    background-color: var(--skyline-green);
+    color: white;
+    font-weight: 700;
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 6px;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.2s;
+  }
+
+  .btn-submit-sky:hover {
+    background-color: #043a2c;
+    transform: translateY(-1px);
+  }
+
+  .info-box {
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    border-left: 4px solid var(--skyline-yellow);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  }
+
+  .skyline-footer {
+    background-color: var(--stone-900);
+    color: #a8a29e;
+    padding: 4rem 0 2rem 0;
+  }
+
+  .footer-title {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
