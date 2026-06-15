@@ -203,26 +203,27 @@ export default function LogisticsPage() {
               <p className="small">Founder: Arthie</p>
               <p className="small">Leading the agricultural export industry from the heart of Coimbatore. Specializing in high-quality coconut products for the international market.</p>
               <div className="d-flex gap-3 mt-4">
-                <div className="bg-secondary rounded-circle" style={{width: '32px', height: '32px'}}></div>
-                <div className="bg-secondary rounded-circle" style={{width: '32px', height: '32px'}}></div>
-                <div className="bg-secondary rounded-circle" style={{width: '32px', height: '32px'}}></div>
+                <div className="bg-black rounded-circle" style={{width: '30px', height: '30px'}}><p className='text-center'>𝕏</p>
+                </div>
+                <div className="bg-black rounded-circle" style={{width: '30px', height: '30px'}}><p className='text-center'>◎</p></div>
+                <div className="bg-black rounded-circle" style={{width: '30px', height: '30px'}}><p className='text-center'>𝕗</p></div>
               </div>
             </div>
             <div className="col-md-4 col-lg-2 offset-lg-2">
               <h5 className="footer-heading">Solutions</h5>
               <ul className="list-unstyled small">
-                <li className="mb-2"><a href="#" className="text-decoration-none text-muted">Supply Chain</a></li>
-                <li className="mb-2"><a href="#" className="text-decoration-none text-muted">Warehousing</a></li>
-                <li className="mb-2"><a href="#" className="text-decoration-none text-muted">Sea Freight</a></li>
-                <li className="mb-2"><a href="#" className="text-decoration-none text-muted">Export Documentation</a></li>
+                <li className="mb-2"><a href="#" className="text-decoration-none text-secondary">Supply Chain</a></li>
+                <li className="mb-2"><a href="#" className="text-decoration-none text-secondary">Warehousing</a></li>
+                <li className="mb-2"><a href="#" className="text-decoration-none text-secondary">Sea Freight</a></li>
+                <li className="mb-2"><a href="#" className="text-decoration-none text-secondary">Export Documentation</a></li>
               </ul>
             </div>
             <div className="col-md-4 col-lg-4">
               <h5 className="footer-heading">Headquarters</h5>
               <p className="small mb-1 text-white">Skyline Tower, 11/4, Pooja Garden</p>
-              <p className="small mb-1 text-muted">Indira Nagar, Civil Aerodrome Post</p>
-              <p className="small mb-4 text-muted">Coimbatore, Tamil Nadu 641014</p>
-              <p className="small mb-0 text-white fw-bold">Inquiries: +91 (Coimbatore Office)</p>
+              <p className="small mb-1 text-secondary">Indira Nagar, Civil Aerodrome Post</p>
+              <p className="small mb-4 text-secondary">Coimbatore, Tamil Nadu 641014</p>
+              <p className="small mb-0 text-white fw-bold">Inquiries: +91 98885 98886</p>
             </div>
           </div>
           <div className="border-top border-secondary mt-5 pt-4 text-center">

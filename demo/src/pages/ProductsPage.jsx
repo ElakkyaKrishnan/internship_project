@@ -4,13 +4,13 @@ import { Link } from 'react-router-dom'
 import { useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import axios from 'axios';
-import { SlidersHorizontal  } from "lucide-react"
+import { SlidersHorizontal } from "lucide-react"
 export default function ProductsPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const sort = queryParams.get("sort");
-const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [products, setProducts] = useState([]);
   useEffect(() => {
 
@@ -25,49 +25,49 @@ const [isOpen, setIsOpen] = useState(false);
   }, []);
   const [search, setSearch] = useState('')
 
-let filteredProducts = products.filter((product) =>
-  product.name.toLowerCase().includes(search.toLowerCase())
-);
-
-// PRICE LOW → HIGH
-if (sort === "price-low-high") {
-
-  filteredProducts.sort(
-    (a, b) => Number(a.price) - Number(b.price)
+  let filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(search.toLowerCase())
   );
 
-}
+  // PRICE LOW → HIGH
+  if (sort === "price-low-high") {
 
-// PRICE HIGH → LOW
-if (sort === "price-high-low") {
+    filteredProducts.sort(
+      (a, b) => Number(a.price) - Number(b.price)
+    );
 
-  filteredProducts.sort(
-    (a, b) => Number(b.price) - Number(a.price)
-  );
+  }
 
-}
+  // PRICE HIGH → LOW
+  if (sort === "price-high-low") {
 
-// RATING HIGH → LOW
-if (sort === "rating-high-low") {
+    filteredProducts.sort(
+      (a, b) => Number(b.price) - Number(a.price)
+    );
 
-  filteredProducts.sort(
-    (a, b) =>
-      Number(b.averageRating || 0) -
-      Number(a.averageRating || 0)
-  );
+  }
 
-}
+  // RATING HIGH → LOW
+  if (sort === "rating-high-low") {
 
-// RATING LOW → HIGH
-if (sort === "rating-low-high") {
+    filteredProducts.sort(
+      (a, b) =>
+        Number(b.averageRating || 0) -
+        Number(a.averageRating || 0)
+    );
 
-  filteredProducts.sort(
-    (a, b) =>
-      Number(a.averageRating || 0) -
-      Number(b.averageRating || 0)
-  );
+  }
 
-}
+  // RATING LOW → HIGH
+  if (sort === "rating-low-high") {
+
+    filteredProducts.sort(
+      (a, b) =>
+        Number(a.averageRating || 0) -
+        Number(b.averageRating || 0)
+    );
+
+  }
 
 
   return (
@@ -109,95 +109,103 @@ if (sort === "rating-low-high") {
       </section>
 
       {/* Search */}
-     <div style={{ padding: '3rem 5% 1rem', display: 'flex', gap: '1rem', alignItems: 'center' }}>
-  
-  {/* SEARCH */}
-  <input
-    type="text"
-    placeholder="Search products..."
-    value={search}
-    onChange={(e) => setSearch(e.target.value)}
-    style={{
-      flex: 1,
-      maxWidth: '500px',
-      padding: '1rem',
-      borderRadius: '10px',
-      border: '1px solid #d6d3d1',
-      outline: 'none',
-      fontSize: '1rem'
-    }}
-  />
+      <div style={{ padding: '3rem 5% 1rem', display: 'flex', gap: '1rem', alignItems: 'center' }}>
 
-  {/* FILTER BUTTON */}
-  <div style={{ position: 'relative' }}>
+        {/* SEARCH */}
+        <input
+          type="text"
+          placeholder="Search products..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          style={{
+            flex: 1,
+            maxWidth: '500px',
+            padding: '1rem',
+            borderRadius: '10px',
+            border: '1px solid #d6d3d1',
+            outline: 'none',
+            fontSize: '1rem'
+          }}
+        />
 
-    <button
-      onClick={() => setIsOpen(!isOpen)}
-      style={{
-        padding: '10px',
-        borderRadius: '10px',
-        border: '1px solid #d6d3d1',
-        background: 'white',
-        cursor: 'pointer'
-        
-      }}
-    >
-      <SlidersHorizontal  size={20} />
-    </button>
+        {/* FILTER BUTTON */}
+        <div style={{ position: 'relative' }}>
 
-    {/* DROPDOWN */}
-    {isOpen && (
-      <div
-        style={{
-          position: 'absolute',
-          right: 0,
-          top: '120%',
-          background: 'white',
-          border: '1px solid #ddd',
-          borderRadius: '10px',
-          width: '200px',
-          boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
-          zIndex: 999
-        }}
-      >
-        {[
-          ['price-low-high', 'Price: Low → High'],
-          ['price-high-low', 'Price: High → Low'],
-          ['rating-high-low', 'Rating: High → Low'],
-          ['rating-low-high', 'Rating: Low → High']
-        ].map(([value, label]) => (
-          <div
-            key={value}
-            onClick={() => {
-              navigate(`/products?sort=${value}`)
-              setIsOpen(false)
-            }}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
             style={{
               padding: '10px',
-              cursor: 'pointer',
-              borderBottom: '1px solid #eee'
+              borderRadius: '10px',
+              border: '1px solid #d6d3d1',
+              background: 'white',
+              cursor: 'pointer'
+
             }}
           >
-            {label}
-          </div>
-        ))}
+            <SlidersHorizontal size={20} />
+          </button>
+
+          {/* DROPDOWN */}
+          {isOpen && (
+            <div
+              style={{
+                position: 'absolute',
+                right: 0,
+                top: '120%',
+                background: 'white',
+                border: '1px solid #ddd',
+                borderRadius: '10px',
+                width: '200px',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
+                zIndex: 999
+              }}
+            >
+              {[
+                ['price-low-high', 'Price: Low → High'],
+                ['price-high-low', 'Price: High → Low'],
+                ['rating-high-low', 'Rating: High → Low'],
+                ['rating-low-high', 'Rating: Low → High']
+              ].map(([value, label]) => (
+                <div
+                  key={value}
+                  onClick={() => {
+                    navigate(`/products?sort=${value}`)
+                    setIsOpen(false)
+                  }}
+                  style={{
+                    padding: '10px',
+                    cursor: 'pointer',
+                    borderBottom: '1px solid #eee'
+                  }}
+                >
+                  {label}
+                </div>
+              ))}
+            </div>
+          )}
+
+        </div>
+
       </div>
-    )}
 
-  </div>
-
-</div>
-      
 
       {/* Product Grid */}
       <section
         style={{
           padding: '2rem 5% 5rem',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit,300px)',
+          justifyContent: 'center',
           gap: '2rem'
         }}
       >
+
+        {filteredProducts.length === 0 && (
+          <p className="text-center text-xl font-bold py-10 text-gray-600">
+            No related products found.
+          </p>
+        )}
+
         {filteredProducts.map((product, index) => (
           <div
             key={index}
@@ -234,23 +242,23 @@ if (sort === "rating-low-high") {
               ) : null
             }
 
-            <div style={{ padding: '1.5rem' }}>
+            <div style={{ paddingLeft: '1.5rem',paddingRight:'1.5rem',paddingBottom:'1rem' }}>
               <h3
                 style={{
                   color: '#14532d',
                   fontSize: '1.5rem',
-                  marginBottom: '0.75rem'
+                  marginBottom: '0.75rem',
+                  marginTop:'0.50rem'
                 }}
               >
                 {product.name}
               </h3>
 
-              <p style={{ color: '#57534e', marginBottom: '1rem' }}>
+              <p style={{ color: '#57534e', marginBottom: '1rem', maxHeight:'13vh', minHeight:'13vh', overflow:'hidden'}}>
                 {product.description}
               </p>
-
               <button
-                className="btn btn-success"
+                className="btn btn-success" style={{alignItems:'baseline'}}
                 onClick={() => navigate(`/ViewProduct/${product.id}`)}
               >
                 View Details
