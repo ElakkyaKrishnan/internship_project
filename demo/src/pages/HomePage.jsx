@@ -65,7 +65,7 @@ export default function HomePage() {
 
           <div className="grid">
             {products.map((cat, i) => (
-              <div key={i} className="card">
+              <div key={i} className="card border-light">
                 <img
                   src={`http://localhost:5000/${cat.images?.[0]}`}
                   alt={cat.name}
